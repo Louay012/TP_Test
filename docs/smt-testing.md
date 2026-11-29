@@ -11,7 +11,7 @@ For the defense-oriented coverage guide (in French), see
 
 | Script | Purpose |
 |---|---|
-| `tp/src/test/java/tn/fst/tp/smt.py` | Thermostat: GACC conditions, CFG paths, minimal GACC set and concrete Java values. |
+| `tp/src/test/java/tn/fst/tp/smt.py` | Thermostat: GACC determination conditions and concrete witness values. |
 | `graph_coverage_smt.py` | `numZero`: path conditions and a witness input for each CFG path. |
 
 ## Installing Z3
@@ -36,20 +36,15 @@ From the `tp` directory:
 py src/test/java/tn/fst/tp/smt.py
 ```
 
-The script prints:
+The script prints one `true` witness and one `false` witness for each clause
+`c1`, `c2`, `c3` and `c4`. It reports the clause values, the predicate value
+and concrete values for `dTemp`, `override`, `overTemp` and
+`timeSinceLastRun`.
 
-1. the predicate and the determination conditions `p_a`, `p_b`, `p_c`, `p_d`;
-2. a model for `x AND p_x` and for `NOT x AND p_x`, for every clause;
-3. all GACC test pairs, numbered by truth-table line;
-4. the CFG nodes, arcs and the three feasible paths;
-5. the minimal GACC set that also covers the three paths;
-6. concrete values for `dTemp`, `override`, `overTemp` and `timeSinceLastRun`;
-7. a final check of every selected GACC pair.
-
-The concrete values are the ones copied into
-`ThermostatSmtTest.gaccCasesGeneratedBySmtPy`. If you change
-`CURRENT_TEMP`, `THRESHOLD_DIFF` or `MIN_LAG`, rerun the script and update the
-CSV rows.
+The script fixes `curTemp=60`, `thresholdDiff=2` and `minLag=10`, matching
+`ThermostatSmtTest`. Its generated witnesses demonstrate GACC pair
+satisfiability. The five selected JUnit rows are the project's chosen minimal
+test set and can also cover the three Thermostat CFG paths.
 
 ## NumZero: path witnesses
 

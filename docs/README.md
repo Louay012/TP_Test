@@ -323,9 +323,10 @@ et `V=1`.
 4. La clause `a` a besoin d'une ligne avec `a=V` et `p_a=V`. La plus petite
    est la ligne 10 (12 ou 14 fonctionneraient aussi). On ajoute 10.
 
-Total : **5 tests**. Le jeu n'est pas unique, mais il est **minimal** : le
-script `smt.py` vérifie par recherche exhaustive qu'aucun jeu de 4 tests ne
-couvre GACC **et** les trois chemins du CFG.
+Total : **5 tests**. Le jeu n'est pas unique, mais il est **minimal** pour
+cette combinaison de couverture GACC et des trois chemins du CFG. Le script
+`smt.py` génère et vérifie des témoins satisfaisables pour les paires GACC ;
+la sélection des cinq lignes reste documentée dans ce guide.
 
 ### 3.6 CFG et chemins
 
@@ -355,7 +356,7 @@ couvre GACC **et** les trois chemins du CFG.
 | p2 = `1 → 2 → 3 → 5 → S` | `P=V`, `override=F` | ligne 10 |
 | p3 = `1 → 6 → S` | `P=F` | lignes 4, 6, 7 |
 
-Les 8 arcs du CFG sont couverts :
+Le jeu JUnit sélectionné couvre les 8 arcs du CFG :
 
 | Arc | Test |
 |---|---|
@@ -445,8 +446,9 @@ branches ; le test EC ajoute `[5]` et couvre la sixième.
 
 **Q6. Pourquoi 5 tests pour le Thermostat ?**
 Les clauses `b` et `c` forcent les lignes 8, 4 et 6. La clause `d` ajoute la
-ligne 7, et la clause `a` ajoute la ligne 10. Le script `smt.py` prouve
-qu'aucun jeu de 4 tests ne couvre GACC + les trois chemins.
+ligne 7, et la clause `a` ajoute la ligne 10. Ce choix couvre GACC ainsi que
+les trois chemins du CFG ; le script `smt.py` fournit les témoins Z3
+satisfaisables pour les paires GACC.
 
 **Q7. Qu'est-ce que `p_x` ?**
 C'est la condition de détermination :
@@ -467,7 +469,9 @@ Non. Les lignes 8, 4 et 6 sont forcées. Pour `d`, on peut choisir 7, 9, 11,
 petite combinaison.
 
 **Q11. Tous les chemins sont-ils faisables ?**
-Oui. `smt.py` vérifie avec Z3 que p1, p2 et p3 sont satisfiables.
+Oui. Les cas JUnit couvrent p1, p2 et p3. Le script `smt.py` se concentre sur
+les paires GACC des quatre clauses et ne produit pas lui-même une vérification
+de faisabilité du CFG.
 
 **Q12. Pourquoi Z3 n'est-il pas une dépendance Maven ?**
 Z3 sert à concevoir et vérifier les cas de test. Les tests JUnit sont

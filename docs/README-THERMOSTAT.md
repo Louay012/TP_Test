@@ -63,16 +63,19 @@ p3 = 1 -> 6 -> S                  (chauffage inactif)
 Le script [smt.py](../src/test/java/tn/fst/tp/smt.py) utilise Z3 via Python
 pour :
 
-- calculer et vérifier les conditions de détermination GACC ;
+- calculer les conditions de détermination GACC ;
 - vérifier que chaque paire GACC est satisfiable ;
-- énumérer les paires de lignes du tableau de vérité ;
-- rechercher un jeu minimal couvrant GACC et les trois chemins du CFG ;
-- convertir les valeurs booléennes en valeurs Java concrètes ;
-- vérifier que les 8 arcs du CFG sont atteints.
+- produire un témoin concret pour la valeur vraie et la valeur fausse de chaque
+  clause ;
+- convertir les clauses booléennes en valeurs Java concrètes.
+
+Il fixe `curTemp=60`, `thresholdDiff=2` et `minLag=10`, comme la classe JUnit.
+Il ne réalise pas à lui seul l'énumération exhaustive des lignes, la recherche
+d'un jeu minimal ni la vérification du CFG.
 
 ## Jeu de tests GACC
 
-Le jeu minimal trouvé par Z3 contient 5 tests :
+Le jeu JUnit choisi contient 5 tests :
 
 | Ligne | dTemp | override | overTemp | temps écoulé | Chauffage | runTime |
 |---:|---:|---|---:|---:|---|---:|
@@ -123,16 +126,11 @@ py src/test/java/tn/fst/tp/smt.py
 
 Le script affiche :
 
-- les conditions de détermination GACC ;
-- les tests satisfaisables ;
-- les paires GACC ;
-- les chemins CFG ;
-- le jeu minimal ;
-- les entrées concrètes ;
-- la vérification finale.
-
-Il crée aussi `cfg.dot` dans le dossier courant. Si Graphviz est installé, il
-crée également `cfg.png`.
+- les témoins satisfaisables pour les valeurs vraies et fausses de chaque
+  clause ;
+- les valeurs des clauses ;
+- la valeur du prédicat ;
+- les entrées Java concrètes.
 
 ## Exécuter les tests JUnit
 
