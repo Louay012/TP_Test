@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### SMT graph output ###
+cfg.dot
+cfg.png
